@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vinay Kumar Reddy | Full Stack Developer</title>
+
+    <!-- Tailwind CDN with dark mode + custom config -->
+    <script>
+      tailwind = {};
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Poppins', 'ui-sans-serif', 'system-ui'],
+              mono: ['JetBrains Mono', 'ui-monospace']
+            },
+            colors: {
+              brand: { 500: '#2563eb', 600: '#1d4ed8' },
+              cloud: { azure: '#0ea5e9', aws: '#f59e0b' }
+            },
+            keyframes: {
+              floaty: { '0%, 100%': { transform: 'translateY(0px)' }, '50%': { transform: 'translateY(-12px)' } },
+              blob: { '0%': { borderRadius: '42% 58% 70% 30% / 45% 40% 60% 55%' }, '50%': { borderRadius: '72% 28% 30% 70% / 50% 60% 40% 50%' }, '100%': { borderRadius: '42% 58% 70% 30% / 45% 40% 60% 55%' } },
+              shimmer: { '100%': { transform: 'translateX(100%)' } }
+            },
+            animation: {
+              floaty: 'floaty 6s ease-in-out infinite',
+              blob: 'blob 16s ease-in-out infinite'
+            }
+          }
+        }
+      };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts & AOS -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+    <!-- Helpers -->
+    <style>
+      .glass{backdrop-filter:blur(12px);background:rgba(15,23,42,.6)}
+      .dark .glass{background:rgba(15,23,42,.8)}
+      .gtext{background:linear-gradient(90deg,#60a5fa,#22d3ee,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent}
+      .card-tilt{transition:transform .35s ease,box-shadow .35s ease}
+      .card-tilt:hover{transform:translateY(-6px) rotate3d(1,1,0,2deg);box-shadow:0 24px 48px rgba(2,6,23,.45)}
+    </style>
+  </head>
+  <body class="bg-slate-900 text-slate-100">
+
+    <!-- NAVBAR -->
+    <nav class="sticky top-0 z-50 glass border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+        <a href="#home" class="font-extrabold gtext text-xl">VR</a>
+        <div class="hidden md:flex items-center gap-6 text-sm text-slate-300">
+          <a href="#about" class="hover:text-white">About</a>
+          <a href="#skills" class="hover:text-white">Skills</a>
+          <a href="#cloud" class="hover:text-white">Cloud</a>
+          <a href="#experience" class="hover:text-white">Experience</a>
+          <a href="#projects" class="hover:text-white">Projects</a>
+          <a href="#certs" class="hover:text-white">Certs</a>
+          <a href="#contact" class="hover:text-white">Contact</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="#contact" class="hidden sm:inline-block bg-brand-600 hover:bg-brand-600/90 text-white px-4 py-2 rounded-full text-sm transition">Hire Me</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <header id="home" class="relative overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-72 h-72 bg-gradient-to-br from-sky-500/20 to-amber-400/20 rounded-full blur-3xl animate-blob"></div>
+      <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-gradient-to-tr from-fuchsia-500/20 to-sky-500/20 rounded-full blur-3xl animate-blob" style="animation-delay:1.5s"></div>
+
+      <section class="max-w-7xl mx-auto px-6 pt-16 pb-20 grid md:grid-cols-2 gap-10 items-center">
+        <div data-aos="fade-right">
+          <p class="uppercase tracking-[0.2em] text-xs text-slate-400">Full Stack Developer</p>
+          <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight mt-2 gtext">Vinay Kumar Reddy</h1>
+          <p class="mt-4 text-slate-300">5+ years crafting secure, scalable apps across <span class="font-semibold">Azure & AWS</span> with .NET, Angular, React. I build cloud-native systems, high-quality APIs, and delightful UIs.</p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="#projects" class="bg-brand-600 hover:bg-brand-600/90 text-white px-5 py-3 rounded-xl transition shadow">View Projects</a>
+            <a href="#contact" class="glass border border-white/10 px-5 py-3 rounded-xl hover:border-white/20 transition">Contact</a>
+          </div>
+          <div class="mt-6 text-xs text-slate-400 font-mono">.NET 8 • Angular 10+ • Azure AKS • AD B2C • AWS (EC2/S3/Lambda) • Microservices</div>
+        </div>
+        <div class="relative" data-aos="zoom-in">
+          <div class="aspect-square rounded-2xl bg-gradient-to-br from-sky-500 to-amber-400 p-[2px] shadow-xl card-tilt">
+            <div class="w-full h-full rounded-2xl bg-slate-900 flex items-center justify-center">
+              <div class="grid grid-cols-3 gap-6 p-10 opacity-95">
+                <!-- Stable AWS logo -->
+                <img class="h-12 w-12" src="https://icon2.cleanpng.com/20180817/vog/8968d0640f2c4053333ce7334314ef83.webp" alt="AWS"/>
+                <img class="h-12 w-12" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" alt="Azure"/>
+                <img class="h-12 w-12" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dotnetcore/dotnetcore-original.svg" alt=".NET"/>
+                <img class="h-12 w-12" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angular/angular-original.svg" alt="Angular"/>
+                <img class="h-12 w-12" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React"/>
+                <img class="h-12 w-12" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker"/>
+                <img class="h-12 w-12" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg" alt="Kubernetes"/>
+                <img class="h-12 w-12" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg" alt="Redis"/>
+                <img class="h-12 w-12" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" alt="SQL Server"/>
+              </div>
+            </div>
+          </div>
+          <div class="absolute inset-0 rounded-2xl bg-gradient-to-r from-white/0 via-white/10 to-white/0 translate-x-[-100%] animate-[shimmer_2s_infinite]"></div>
+        </div>
+      </section>
+    </header>
+
+    <!-- ABOUT -->
+    <section id="about" class="max-w-7xl mx-auto px-6 py-16" data-aos="fade-up">
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="md:col-span-2">
+          <h2 class="text-3xl font-bold mb-4">About Me</h2>
+          <p class="text-lg text-slate-300">Full Stack Developer across healthcare & finance. I design microservices, tune databases, and ship features that reduce latency and improve reliability. I collaborate in Agile teams and translate business goals into elegant software.</p>
+          <ul class="mt-6 grid sm:grid-cols-2 gap-3 text-sm text-slate-300">
+            <li>⚡ Cut API latency by <span class="font-semibold">35%</span></li>
+            <li>☁️ 99.9% uptime on Azure AKS</li>
+            <li>🔒 Azure AD B2C, OAuth2, JWT</li>
+            <li>📈 Power BI dashboards & telemetry</li>
+          </ul>
+        </div>
+        <div class="glass rounded-2xl p-6 border border-white/10" data-aos="fade-left">
+          <h3 class="font-semibold mb-3">Quick Info</h3>
+          <div class="space-y-1 text-sm text-slate-300">
+            <p><span class="font-medium">Location:</span> Boston, MA</p>
+            <p><span class="font-medium">Experience:</span> 5 years</p>
+            <p><span class="font-medium">Open to:</span> Full-time & Contract</p>
+          </div>
+          <a href="#contact" class="mt-4 inline-block bg-brand-600 hover:bg-brand-600/90 text-white px-4 py-2 rounded-lg transition">Let’s Talk</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS with cloud focus -->
+    <section id="skills" class="max-w-7xl mx-auto px-6 py-16" data-aos="fade-up">
+      <h2 class="text-3xl font-bold mb-8">Tech Stack</h2>
+      <div class="mb-8 flex flex-wrap gap-2 text-xs">
+        <span class="px-3 py-1 rounded-full bg-amber-500/10 text-amber-300">AWS: EC2</span>
+        <span class="px-3 py-1 rounded-full bg-amber-500/10 text-amber-300">AWS: S3</span>
+        <span class="px-3 py-1 rounded-full bg-amber-500/10 text-amber-300">AWS: Lambda</span>
+        <span class="px-3 py-1 rounded-full bg-amber-500/10 text-amber-300">AWS: API Gateway</span>
+        <span class="px-3 py-1 rounded-full bg-sky-500/10 text-sky-300">Azure: AKS</span>
+        <span class="px-3 py-1 rounded-full bg-sky-500/10 text-sky-300">Azure: Functions</span>
+        <span class="px-3 py-1 rounded-full bg-sky-500/10 text-sky-300">Azure: AD B2C</span>
+        <span class="px-3 py-1 rounded-full bg-sky-500/10 text-sky-300">Azure: Blob Storage</span>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-6">
+        <div class="group glass rounded-xl p-5 border border-white/10 hover:scale-105 transition">
+          <img src="https://icon2.cleanpng.com/20180817/vog/8968d0640f2c4053333ce7334314ef83.webp" alt="AWS" class="h-10 mx-auto" />
+          <p class="mt-3 text-center text-sm opacity-80 group-hover:opacity-100">AWS</p>
+        </div>
+        <div class="group glass rounded-xl p-5 border border-white/10 hover:scale-105 transition">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" alt="Azure" class="h-10 mx-auto" />
+          <p class="mt-3 text-center text-sm opacity-80 group-hover:opacity-100">Azure</p>
+        </div>
+        <div class="group glass rounded-xl p-5 border border-white/10 hover:scale-105 transition">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" alt="C#" class="h-10 mx-auto" />
+          <p class="mt-3 text-center text-sm opacity-80 group-hover:opacity-100">C#</p>
+        </div>
+        <div class="group glass rounded-xl p-5 border border-white/10 hover:scale-105 transition">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dotnetcore/dotnetcore-original.svg" alt=".NET" class="h-10 mx-auto" />
+          <p class="mt-3 text-center text-sm opacity-80 group-hover:opacity-100">.NET 8</p>
+        </div>
+        <div class="group glass rounded-xl p-5 border border-white/10 hover:scale-105 transition">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angular/angular-original.svg" alt="Angular" class="h-10 mx-auto" />
+          <p class="mt-3 text-center text-sm opacity-80 group-hover:opacity-100">Angular 16+</p>
+        </div>
+        <div class="group glass rounded-xl p-5 border border-white/10 hover:scale-105 transition">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" class="h-10 mx-auto" />
+          <p class="mt-3 text-center text-sm opacity-80 group-hover:opacity-100">React</p>
+        </div>
+        <div class="group glass rounded-xl p-5 border border-white/10 hover:scale-105 transition">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker" class="h-10 mx-auto" />
+          <p class="mt-3 text-center text-sm opacity-80 group-hover:opacity-100">Docker</p>
+        </div>
+        <div class="group glass rounded-xl p-5 border border-white/10 hover:scale-105 transition">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg" alt="Kubernetes" class="h-10 mx-auto" />
+          <p class="mt-3 text-center text-sm opacity-80 group-hover:opacity-100">Kubernetes</p>
+        </div>
+        <div class="group glass rounded-xl p-5 border border-white/10 hover:scale-105 transition">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg" alt="Redis" class="h-10 mx-auto" />
+          <p class="mt-3 text-center text-sm opacity-80 group-hover:opacity-100">Redis</p>
+        </div>
+        <div class="group glass rounded-xl p-5 border border-white/10 hover:scale-105 transition">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" alt="SQL Server" class="h-10 mx-auto" />
+          <p class="mt-3 text-center text-sm opacity-80 group-hover:opacity-100">SQL Server</p>
+        </div>
+        <div class="group glass rounded-xl p-5 border border-white/10 hover:scale-105 transition">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB" class="h-10 mx-auto" />
+          <p class="mt-3 text-center text-sm opacity-80 group-hover:opacity-100">MongoDB</p>
+        </div>
+        <div class="group glass rounded-xl p-5 border border-white/10 hover:scale-105 transition">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" class="h-10 mx-auto" />
+          <p class="mt-3 text-center text-sm opacity-80 group-hover:opacity-100">JavaScript/TS</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOUD STRIPE -->
+    <section id="cloud" class="relative" data-aos="fade-up">
+      <div class="absolute inset-0 bg-gradient-to-r from-amber-500/10 via-sky-500/10 to-fuchsia-500/10"></div>
+      <div class="max-w-7xl mx-auto px-6 py-14 grid md:grid-cols-3 gap-6 items-stretch">
+        <div class="glass rounded-2xl p-6 border border-white/10 card-tilt">
+          <h3 class="text-xl font-semibold mb-2">Azure Highlights</h3>
+          <ul class="list-disc ms-5 text-sm text-slate-300 space-y-1">
+            <li>AKS for scalable microservices (99.9% uptime)</li>
+            <li>Azure AD B2C, OAuth2/JWT for auth</li>
+            <li>Functions + Blob Storage for serverless flows</li>
+            <li>Azure DevOps CI/CD, gated releases</li>
+          </ul>
+        </div>
+        <div class="glass rounded-2xl p-6 border border-white/10 card-tilt">
+          <h3 class="text-xl font-semibold mb-2">AWS Toolkit</h3>
+          <ul class="list-disc ms-5 text-sm text-slate-300 space-y-1">
+            <li>EC2 for app hosting & scaling</li>
+            <li>S3 for assets & secure docs</li>
+            <li>Lambda + API Gateway for serverless APIs</li>
+            <li>RDS/DynamoDB for data workloads</li>
+          </ul>
+        </div>
+        <div class="glass rounded-2xl p-6 border border-white/10 card-tilt">
+          <h3 class="text-xl font-semibold mb-2">Observability</h3>
+          <ul class="list-disc ms-5 text-sm text-slate-300 space-y-1">
+            <li>App Insights, Log Analytics</li>
+            <li>Health checks, auto-scaling policies</li>
+            <li>Blue-green & canary deployments</li>
+            <li>Cost awareness & tagging</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE TIMELINE -->
+    <section id="experience" class="max-w-7xl mx-auto px-6 py-16" data-aos="fade-up">
+      <h2 class="text-3xl font-bold mb-8">Experience</h2>
+      <ol class="relative border-s border-white/20 ml-3">
+        <li class="mb-10 ms-6">
+          <span class="absolute -start-3.5 flex items-center justify-center w-7 h-7 rounded-full bg-brand-600 text-white text-xs">Now</span>
+          <div class="glass rounded-xl p-5 border border-white/10 card-tilt">
+            <h3 class="font-semibold">Full Stack Developer — CVS Health</h3>
+            <p class="text-sm text-slate-400">Jan 2023 – Present • Dallas, TX</p>
+            <ul class="mt-2 list-disc ms-5 text-sm text-slate-300">
+              <li>REST APIs in .NET 8 for scheduling & prescription tracking</li>
+              <li>Angular 16 role-based UIs; SignalR realtime notifications</li>
+              <li>FHIR APIs, SMART Health Cards, Azure AKS deployments</li>
+              <li>Cut API latency by 35% via query tuning & architecture</li>
+            </ul>
+          </div>
+        </li>
+        <li class="mb-10 ms-6">
+          <span class="absolute -start-3.5 flex items-center justify-center w-7 h-7 rounded-full bg-amber-500 text-white text-xs">2022</span>
+          <div class="glass rounded-xl p-5 border border-white/10 card-tilt">
+            <h3 class="font-semibold">Software Developer — L&T Technology</h3>
+            <p class="text-sm text-slate-400">Dec 2019 – Aug 2022 • India</p>
+            <ul class="mt-2 list-disc ms-5 text-sm text-slate-300">
+              <li>ASP.NET Core microservices; Angular 11 frontend</li>
+              <li>Dockerized services; Azure DevOps CI/CD</li>
+              <li>RabbitMQ for async processing; Redis caching</li>
+              <li>Loan system automation ↓ processing time by 30%</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="max-w-7xl mx-auto px-6 py-16" data-aos="fade-up">
+      <div class="flex items-end justify-between mb-8">
+        <h2 class="text-3xl font-bold">Featured Projects</h2>
+        <a href="#contact" class="text-sky-300 hover:underline">Need something similar?</a>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8">
+
+        <!-- FitTribe Project -->
+        <article class="relative rounded-2xl overflow-hidden border border-white/10 glass group card-tilt">
+          <img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?q=80&w=1200&auto=format&fit=crop" alt="FitTribe" class="h-40 w-full object-cover opacity-90 group-hover:opacity-100 transition"/>
+          <div class="p-6 relative">
+            <h3 class="text-xl font-semibold">FitTribe – Fitness Community App</h3>
+            <p class="mt-2 text-slate-300">
+              Cross-platform fitness web/app for workout tracking and community challenges.
+              Auth, profiles, leaderboards, and progress charts.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2 text-xs">
+              <span class="px-2 py-1 rounded-full bg-emerald-500/20 text-emerald-200">Angular</span>
+              <span class="px-2 py-1 rounded-full bg-yellow-500/20 text-yellow-200">Firebase</span>
+              <span class="px-2 py-1 rounded-full bg-blue-500/20 text-blue-200">Firestore</span>
+            </div>
+            <div class="mt-5 flex gap-3 text-sm">
+              <a class="glass px-3 py-2 rounded-lg border border-white/10 hover:border-white/20">In Progress</a>
+              <a href="https://github.com/bodapatlavinay" class="glass px-3 py-2 rounded-lg border border-white/10 hover:border-white/20">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- CVS Health – EHR Platform -->
+        <article class="relative rounded-2xl overflow-hidden border border-white/10 glass group card-tilt">
+          <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=1200&auto=format&fit=crop" alt="EHR" class="h-40 w-full object-cover opacity-90 group-hover:opacity-100 transition"/>
+          <div class="p-6 relative">
+            <h3 class="text-xl font-semibold">CVS Health – EHR Platform</h3>
+            <p class="mt-2 text-slate-300">Realtime EHR with .NET 8, Angular 16, SignalR, FHIR, SMART Health Cards; Azure AKS.</p>
+            <div class="mt-4 flex flex-wrap gap-2 text-xs">
+              <span class="px-2 py-1 rounded-full bg-emerald-500/20 text-emerald-200">.NET 8</span>
+              <span class="px-2 py-1 rounded-full bg-emerald-500/20 text-emerald-200">Angular</span>
+              <span class="px-2 py-1 rounded-full bg-emerald-500/20 text-emerald-200">AKS</span>
+            </div>
+            <div class="mt-5 flex gap-3 text-sm">
+              <a href="https://github.com/bodapatlavinay" class="glass px-3 py-2 rounded-lg border border-white/10 hover:border-white/20">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Loan Management System -->
+        <article class="relative rounded-2xl overflow-hidden border border-white/10 glass group card-tilt">
+          <img src="https://cdn.prod.website-files.com/64a6f67b79a80fd9ff31ca7a/655b0db8ec7230f30f00fcf6_developing%20a%20loan%20management%20system-p-1080.png" alt="Loan Management System" class="h-40 w-full object-cover opacity-90 group-hover:opacity-100 transition"/>
+          <div class="p-6 relative">
+            <h3 class="text-xl font-semibold">Loan Management System</h3>
+            <p class="mt-2 text-slate-300">Azure Functions + RabbitMQ automation, with Power BI analytics.</p>
+            <div class="mt-4 flex flex-wrap gap-2 text-xs">
+              <span class="px-2 py-1 rounded-full bg-amber-500/20 text-amber-200">Azure</span>
+              <span class="px-2 py-1 rounded-full bg-amber-500/20 text-amber-200">Functions</span>
+              <span class="px-2 py-1 rounded-full bg-amber-500/20 text-amber-200">RabbitMQ</span>
+            </div>
+            <div class="mt-5 flex gap-3 text-sm">
+              <a href="https://github.com/bodapatlavinay" class="glass px-3 py-2 rounded-lg border border-white/10 hover:border-white/20">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Student Management System -->
+        <article class="relative rounded-2xl overflow-hidden border border-white/10 glass group card-tilt">
+          <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?q=80&w=1200&auto=format&fit=crop" alt="Student Management System" class="h-40 w-full object-cover opacity-90 group-hover:opacity-100 transition"/>
+          <div class="p-6 relative">
+            <h3 class="text-xl font-semibold">Student Management System</h3>
+            <p class="mt-2 text-slate-300">Blazor + ASP.NET MVC with RBAC; deployed to Azure App Services.</p>
+            <div class="mt-4 flex flex-wrap gap-2 text-xs">
+              <span class="px-2 py-1 rounded-full bg-sky-500/20 text-sky-200">Blazor</span>
+              <span class="px-2 py-1 rounded-full bg-sky-500/20 text-sky-200">ASP.NET</span>
+              <span class="px-2 py-1 rounded-full bg-sky-500/20 text-sky-200">Azure</span>
+            </div>
+            <div class="mt-5 flex gap-3 text-sm">
+              <a href="https://github.com/bodapatlavinay" class="glass px-3 py-2 rounded-lg border border-white/10 hover:border-white/20">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Healthcare Recommendation System -->
+        <article class="relative rounded-2xl overflow-hidden border border-white/10 glass group card-tilt">
+          <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=1200&auto=format&fit=crop" alt="Healthcare Recommendation System" class="h-40 w-full object-cover opacity-90 group-hover:opacity-100 transition"/>
+          <div class="p-6 relative">
+            <h3 class="text-xl font-semibold">Healthcare Recommendation System</h3>
+            <p class="mt-2 text-slate-300">Angular 17 + .NET 6 microservices; Dockerized for scale.</p>
+            <div class="mt-4 flex flex-wrap gap-2 text-xs">
+              <span class="px-2 py-1 rounded-full bg-fuchsia-500/20 text-fuchsia-200">Angular</span>
+              <span class="px-2 py-1 rounded-full bg-fuchsia-500/20 text-fuchsia-200">.NET 6</span>
+              <span class="px-2 py-1 rounded-full bg-fuchsia-500/20 text-fuchsia-200">Docker</span>
+            </div>
+            <div class="mt-5 flex gap-3 text-sm">
+              <a href="https://github.com/bodapatlavinay" class="glass px-3 py-2 rounded-lg border border-white/10 hover:border-white/20">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certs" class="max-w-7xl mx-auto px-6 py-16" data-aos="fade-up">
+      <h2 class="text-3xl font-bold mb-8">Certifications</h2>
+      <div class="flex flex-wrap gap-3 text-sm">
+        <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-200">Clean Code in C# (Udemy)</span>
+        <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-200">Power BI Desktop (Udemy)</span>
+        <span class="px-3 py-1 rounded-full bg-sky-500/20 text-sky-200">Designing RESTful APIs</span>
+        <span class="px-3 py-1 rounded-full bg-fuchsia-500/20 text-fuchsia-200">Building Scalable Apps in .NET</span>
+        <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-200">Full-Stack React (Meta)</span>
+        <span class="px-3 py-1 rounded-full bg-blue-500/20 text-blue-200">MB-210 Dynamics 365 Sales</span>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="max-w-7xl mx-auto px-6 py-16" data-aos="fade-up">
+      <h2 class="text-3xl font-bold mb-6">Contact</h2>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="glass rounded-2xl p-6 border border-white/10">
+          <p class="text-slate-300">Want to collaborate or hire me? Reach out and I'll get back within 24 hours.</p>
+          <ul class="mt-4 space-y-2 text-sm text-slate-300">
+            <li>📧 <a class="text-sky-300 hover:underline" href="mailto:vinaykrb29@gmail.com">vinaykrb29@gmail.com</a></li>
+            <li>📱 <a class="text-sky-300 hover:underline" href="tel:+13133128668">+1 (313) 312-8668</a></li>
+            <li>🔗 LinkedIn: <a class="text-sky-300 hover:underline" href="http://www.linkedin.com/in/vinayreddy29">LinkedIn</a></li>
+            <li>💻 GitHub: <a class="text-sky-300 hover:underline" href="https://github.com/bodapatlavinay">GitHub</a></li>
+          </ul>
+        </div>
+        <form class="glass rounded-2xl p-6 border border-white/10 space-y-4" action="mailto:vinaykrb29@gmail.com" method="post" enctype="text/plain">
+          <input class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:outline-none focus:ring-2 focus:ring-brand-600 text-slate-100 placeholder:text-slate-400" placeholder="Your name" required />
+          <input type="email" class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:outline-none focus:ring-2 focus:ring-brand-600 text-slate-100 placeholder:text-slate-400" placeholder="Your email" required />
+          <textarea rows="5" class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:outline-none focus:ring-2 focus:ring-brand-600 text-slate-100 placeholder:text-slate-400" placeholder="Tell me about your project…" required></textarea>
+          <button class="bg-brand-600 hover:bg-brand-600/90 text-white px-5 py-3 rounded-xl transition shadow">Send Message</button>
+        </form>
+      </div>
+    </section>
+
+    <footer class="border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-6 py-8 text-sm text-slate-400 flex flex-col sm:flex-row items-center justify-between">
+        <p>© 2025 Vinay Kumar Reddy</p>
+        <p class="font-mono">Built with Tailwind • AOS • Devicon</p>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+      AOS.init({ once: true, duration: 800, easing: 'ease-out-quart' });
+    </script>
+  </body>
+</html>
